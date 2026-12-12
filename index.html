@@ -1,0 +1,2436 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eMaktab Davomat — Maktab Davomat Nazorati</title>
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 55%, #e0f2fe 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .login-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .error-alert {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger-soft:hover {
+      background: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.2px;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px;
+      flex: 1;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .admin-subnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 12px;
+    }
+
+    .subnav-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .subnav-btn:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .subnav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text-main);
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .users-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .director-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .admin-layout,
+      .users-layout,
+      .director-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .panel-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .inline-form input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .class-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .class-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .class-item:hover {
+      border-color: #93c5fd;
+      background: var(--primary-soft);
+    }
+
+    .class-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .class-item-name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .class-item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .tabs-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .bulk-input {
+      width: 100%;
+      min-height: 115px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      margin-bottom: 10px;
+      resize: vertical;
+    }
+
+    .student-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: middle;
+    }
+
+    table.data-table th {
+      background: var(--bg-subtle);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .role-badge.boss {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    .role-badge.staff {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .role-badge.class-role {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .cred-code {
+      font-family: Consolas, Monaco, monospace;
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .attendance-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .att-btn-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .att-choice-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.12s;
+    }
+
+    .att-choice-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .att-choice-btn.active-present {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .att-choice-btn.active-unexcused {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .att-choice-btn.active-excused {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: #fff;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-pill.present {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .status-pill.absent-unexcused {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .status-pill.absent-excused {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .status-pill.unmarked {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .recorder-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .recorder-tag.sinfkom {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .recorder-tag.rahbar {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .info-banner {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .class-bar-row {
+      margin-bottom: 14px;
+    }
+
+    .class-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-bar-fill.high {
+      background: var(--success);
+    }
+
+    .progress-bar-fill.low {
+      background: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+      background: var(--bg-subtle);
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+    }
+
+    .backup-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      .topbar,
+      .toolbar-actions,
+      .btn,
+      .filter-pills {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .panel-card,
+      .stat-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+</head>
+<body>
+  <section id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-badge">eMaktab Davomat</div>
+      <h1 class="login-title">Tizimga kirish</h1>
+      <p class="login-subtitle">Maktab davomatini nazorat qilish platformasi</p>
+
+      <div id="login-error" class="error-alert hidden" role="alert"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-input">Login</label>
+          <input
+            type="text"
+            id="login-input"
+            name="login"
+            placeholder="Loginingizni kiriting"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password-input">Parol</label>
+          <input
+            type="password"
+            id="password-input"
+            name="password"
+            placeholder="Parolingizni kiriting"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-brand">eMaktab Davomat</span>
+        <span id="current-user-badge" class="role-pill"></span>
+        <span id="cloud-sync-badge" class="sync-pill">Bulut: ulanmoqda...</span>
+      </div>
+      <button type="button" id="logout-btn" class="btn btn-outline btn-sm">Chiqish</button>
+    </header>
+
+    <main class="main-container">
+      <div id="workspace-container"></div>
+    </main>
+  </div>
+
+  <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAnkZzBCKwKsQhJJ3oycG7nmQuIi18x87Y",
+      authDomain: "emaktab-davomat-b8290.firebaseapp.com",
+      databaseURL: "https://emaktab-davomat-b8290-default-rtdb.firebaseio.com",
+      projectId: "emaktab-davomat-b8290",
+      storageBucket: "emaktab-davomat-b8290.firebasestorage.app",
+      messagingSenderId: "650360020256",
+      appId: "1:650360020256:web:413895dca18258e8cb0b45",
+      measurementId: "G-9E8X29ZQ7C"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const CLOUD_DB_PATH = "emaktab_davomat_state_v1";
+    const STORAGE_KEY = "emaktab_davomat_state_v1";
+
+    const ROLE_LABELS = {
+      boss_admin: "Boss Administrator",
+      sinfkom: "Sinfkom",
+      rahbar: "Sinf rahbari",
+      zavuch: "MMIBDO'",
+      direktor: "Direktor"
+    };
+
+    const STATUS_LABELS = {
+      present: "Bor",
+      unexcused: "Yo'q (Sababsiz)",
+      excused: "Yo'q (Sababli)"
+    };
+
+    function getDefaultUsers() {
+      return [
+        {
+          id: "usr_boss_behruz",
+          fullName: "Behruz (Bosh Admin)",
+          login: "behruzadmin",
+          password: "05052013",
+          role: "boss_admin",
+          classId: null
+        }
+      ];
+    }
+
+    function getTodayDateStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDefaultState() {
+      return {
+        classes: [],
+        students: [],
+        attendance: [],
+        users: getDefaultUsers(),
+        sessionUserId: null,
+        selectedClassId: null,
+        bossTab: "classes",
+        addMode: "single",
+        attendanceDate: getTodayDateStr(),
+        zavuchFilter: "all",
+        draftAttendance: {}
+      };
+    }
+
+    function normalizeLoadedState(raw) {
+      const fallback = getDefaultState();
+      if (!raw || typeof raw !== "object") return fallback;
+
+      const users =
+        Array.isArray(raw.users) && raw.users.length > 0
+          ? raw.users
+          : getDefaultUsers();
+
+      const hasBoss = users.some(
+        (u) => u.role === "boss_admin" && u.login === "behruzadmin"
+      );
+      const finalUsers = hasBoss ? users : [...getDefaultUsers(), ...users];
+
+      const classes = Array.isArray(raw.classes) ? raw.classes : [];
+      const students = Array.isArray(raw.students) ? raw.students : [];
+      const attendance = Array.isArray(raw.attendance) ? raw.attendance : [];
+
+      const validSelectedClass = classes.some((c) => c.id === raw.selectedClassId)
+        ? raw.selectedClassId
+        : classes[0]?.id || null;
+
+      const validBossTab = ["classes", "users", "backup"].includes(raw.bossTab)
+        ? raw.bossTab
+        : "classes";
+
+      const validAddMode = ["single", "bulk"].includes(raw.addMode)
+        ? raw.addMode
+        : "single";
+
+      const validZavuchFilter = ["all", "missing", "absences"].includes(
+        raw.zavuchFilter
+      )
+        ? raw.zavuchFilter
+        : "all";
+
+      const validSessionUser = finalUsers.some((u) => u.id === raw.sessionUserId)
+        ? raw.sessionUserId
+        : null;
+
+      return {
+        classes,
+        students,
+        attendance,
+        users: finalUsers,
+        sessionUserId: validSessionUser,
+        selectedClassId: validSelectedClass,
+        bossTab: validBossTab,
+        addMode: validAddMode,
+        attendanceDate:
+          typeof raw.attendanceDate === "string" && raw.attendanceDate
+            ? raw.attendanceDate
+            : getTodayDateStr(),
+        zavuchFilter: validZavuchFilter,
+        draftAttendance:
+          raw.draftAttendance && typeof raw.draftAttendance === "object"
+            ? raw.draftAttendance
+            : {}
+      };
+    }
+
+    function loadLocalState() {
+      try {
+        const rawText = localStorage.getItem(STORAGE_KEY);
+        if (!rawText) return getDefaultState();
+        return normalizeLoadedState(JSON.parse(rawText));
+      } catch (err) {
+        return getDefaultState();
+      }
+    }
+
+    let state = loadLocalState();
+    let isApplyingCloudSnapshot = false;
+
+    function updateCloudBadge(text, ok) {
+      const badge = document.getElementById("cloud-sync-badge");
+      if (!badge) return;
+      badge.textContent = text;
+      badge.style.background = ok ? "var(--success-soft)" : "var(--warning-soft)";
+      badge.style.color = ok ? "var(--success)" : "var(--warning)";
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {}
+
+      if (isApplyingCloudSnapshot) return;
+
+      const sharedPayload = {
+        classes: state.classes,
+        students: state.students,
+        attendance: state.attendance,
+        users: state.users,
+        updatedAt: Date.now()
+      };
+
+      db.ref(CLOUD_DB_PATH)
+        .set(sharedPayload)
+        .then(() => {
+          updateCloudBadge("Bulut: sinxron", true);
+        })
+        .catch(() => {
+          updateCloudBadge("Bulut: aloqa xatosi", false);
+        });
+    }
+
+    function initRealtimeSync() {
+      const cloudRef = db.ref(CLOUD_DB_PATH);
+
+      cloudRef.on(
+        "value",
+        (snapshot) => {
+          const val = snapshot.val();
+          if (!val) {
+            updateCloudBadge("Bulut: tayyor", true);
+            return;
+          }
+
+          isApplyingCloudSnapshot = true;
+          try {
+            const merged = normalizeLoadedState({
+              ...state,
+              classes: val.classes,
+              students: val.students,
+              attendance: val.attendance,
+              users: val.users
+            });
+
+            if (
+              merged.sessionUserId &&
+              !merged.users.some((u) => u.id === merged.sessionUserId)
+            ) {
+              merged.sessionUserId = null;
+            }
+
+            state = merged;
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+
+            updateCloudBadge("Bulut: sinxron", true);
+            syncViewVisibility();
+            renderApp();
+          } finally {
+            isApplyingCloudSnapshot = false;
+          }
+        },
+        () => {
+          updateCloudBadge("Bulut: aloqa xatosi", false);
+        }
+      );
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById("toast-msg");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function generateId(prefix) {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random()
+        .toString(36)
+        .slice(2, 7)}`;
+    }
+
+    function getCurrentUser() {
+      if (!state.sessionUserId) return null;
+      return state.users.find((u) => u.id === state.sessionUserId) || null;
+    }
+
+    function getClassById(classId) {
+      return state.classes.find((c) => c.id === classId) || null;
+    }
+
+    function getStudentsByClass(classId) {
+      return state.students.filter((s) => s.classId === classId);
+    }
+
+    function getAttendanceRecord(classId, dateStr, studentId) {
+      return (
+        state.attendance.find(
+          (r) =>
+            r.classId === classId &&
+            r.date === dateStr &&
+            r.studentId === studentId
+        ) || null
+      );
+    }
+
+    function getClassAttendanceSummary(classId, dateStr) {
+      const students = getStudentsByClass(classId);
+      const total = students.length;
+      let present = 0;
+      let unexcused = 0;
+      let excused = 0;
+      let unmarked = 0;
+      let lastRecorder = null;
+      let lastUpdatedAt = 0;
+
+      for (const st of students) {
+        const rec = getAttendanceRecord(classId, dateStr, st.id);
+        if (!rec || !rec.status) {
+          unmarked++;
+        } else if (rec.status === "present") {
+          present++;
+        } else if (rec.status === "unexcused") {
+          unexcused++;
+        } else if (rec.status === "excused") {
+          excused++;
+        }
+
+        if (rec && rec.updatedAt && rec.updatedAt >= lastUpdatedAt) {
+          lastUpdatedAt = rec.updatedAt;
+          lastRecorder = rec.updatedByRole || null;
+        }
+      }
+
+      const markedCount = total - unmarked;
+      const ratePercent =
+        markedCount > 0 ? Math.round((present / markedCount) * 100) : 0;
+
+      return {
+        total,
+        present,
+        unexcused,
+        excused,
+        unmarked,
+        markedCount,
+        ratePercent,
+        lastRecorder
+      };
+    }
+
+    function renderRecorderBadge(role) {
+      if (role === "rahbar") {
+        return `<span class="recorder-tag rahbar">Sinf rahbari tasdiqlagan</span>`;
+      }
+      if (role === "sinfkom") {
+        return `<span class="recorder-tag sinfkom">Sinfkom kiritgan</span>`;
+      }
+      if (role) {
+        return `<span class="recorder-tag sinfkom">${escapeHtml(
+          ROLE_LABELS[role] || role
+        )}</span>`;
+      }
+      return `<span class="status-pill unmarked">Kiritilmagan</span>`;
+    }
+
+    function renderStatusPill(status) {
+      if (status === "present") {
+        return `<span class="status-pill present">Bor</span>`;
+      }
+      if (status === "unexcused") {
+        return `<span class="status-pill absent-unexcused">Yo'q (Sababsiz)</span>`;
+      }
+      if (status === "excused") {
+        return `<span class="status-pill absent-excused">Yo'q (Sababli)</span>`;
+      }
+      return `<span class="status-pill unmarked">Belgilanmagan</span>`;
+    }
+
+    function renderBossAdminPanel(container, user) {
+      const totalClasses = state.classes.length;
+      const totalStudents = state.students.length;
+      const totalUsers = state.users.length;
+      const todaySummaryAll = state.classes.reduce(
+        (acc, cls) => {
+          const s = getClassAttendanceSummary(cls.id, state.attendanceDate);
+          acc.present += s.present;
+          acc.absent += s.unexcused + s.excused;
+          return acc;
+        },
+        { present: 0, absent: 0 }
+      );
+
+      container.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Boss Administrator paneli</h1>
+            <p class="page-subtitle">Sinflar, o'quvchilar, foydalanuvchilar va ma'lumotlar bazasini boshqarish</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Jami sinflar</div>
+            <div class="stat-value">${totalClasses}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Jami o'quvchilar</div>
+            <div class="stat-value">${totalStudents}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Foydalanuvchilar</div>
+            <div class="stat-value">${totalUsers}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Tanlangan sana (${escapeHtml(state.attendanceDate)})</div>
+            <div class="stat-value">${todaySummaryAll.present} bor / ${todaySummaryAll.absent} yo'q</div>
+          </div>
+        </div>
+
+        <nav class="admin-subnav" aria-label="Boss Admin bo'limlari">
+          <button type="button" class="subnav-btn ${
+            state.bossTab === "classes" ? "active" : ""
+          }" data-boss-tab="classes">Sinflar va O'quvchilar</button>
+          <button type="button" class="subnav-btn ${
+            state.bossTab === "users" ? "active" : ""
+          }" data-boss-tab="users">Foydalanuvchilar (Rollar)</button>
+          <button type="button" class="subnav-btn ${
+            state.bossTab === "backup" ? "active" : ""
+          }" data-boss-tab="backup">Zaxira / Tozalash</button>
+        </nav>
+
+        <div id="boss-tab-content"></div>
+      `;
+
+      container.querySelectorAll("[data-boss-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.bossTab = btn.dataset.bossTab;
+          saveState();
+          renderApp();
+        });
+      });
+
+      const tabContent = document.getElementById("boss-tab-content");
+      if (state.bossTab === "classes") {
+        renderBossClassesTab(tabContent);
+      } else if (state.bossTab === "users") {
+        renderBossUsersTab(tabContent, user);
+      } else if (state.bossTab === "backup") {
+        renderBossBackupTab(tabContent);
+      }
+    }
+
+    function renderBossClassesTab(container) {
+      if (!state.selectedClassId && state.classes.length > 0) {
+        state.selectedClassId = state.classes[0].id;
+      }
+      const selectedClass = getClassById(state.selectedClassId);
+      const classStudents = selectedClass
+        ? getStudentsByClass(selectedClass.id)
+        : [];
+
+      const classesListHtml =
+        state.classes.length === 0
+          ? `<div class="empty-state">Hali sinf qo'shilmagan. Yuqoridagi maydon orqali yangi sinf yarating.</div>`
+          : state.classes
+              .map((cls) => {
+                const count = getStudentsByClass(cls.id).length;
+                const isActive = selectedClass && cls.id === selectedClass.id;
+                return `
+                  <div class="class-item ${
+                    isActive ? "active" : ""
+                  }" data-select-class="${escapeHtml(cls.id)}">
+                    <div>
+                      <div class="class-item-name">${escapeHtml(cls.name)}</div>
+                      <div class="class-item-meta">${count} nafar o'quvchi</div>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn btn-danger-soft btn-sm"
+                      data-delete-class="${escapeHtml(cls.id)}"
+                      title="Sinfni o'chirish"
+                    >O'chirish</button>
+                  </div>
+                `;
+              })
+              .join("");
+
+      const studentRowsHtml =
+        classStudents.length === 0
+          ? `<div class="empty-state">Bu sinfda hali o'quvchi yo'q.</div>`
+          : `
+            <div class="student-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>F.I.Sh.</th>
+                    <th>Amal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${classStudents
+                    .map(
+                      (st, idx) => `
+                    <tr>
+                      <td>${idx + 1}</td>
+                      <td>${escapeHtml(st.fullName)}</td>
+                      <td>
+                        <button
+                          type="button"
+                          class="btn btn-danger-soft btn-sm"
+                          data-delete-student="${escapeHtml(st.id)}"
+                        >O'chirish</button>
+                      </td>
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+      container.innerHTML = `
+        <div class="admin-layout">
+          <div class="panel-card">
+            <h2 class="panel-title">Sinflar ro'yxati</h2>
+            <p class="panel-desc">Yangi sinf qo'shing yoki mavjud sinfni tanlang</p>
+
+            <form id="add-class-form" class="inline-form">
+              <input
+                type="text"
+                id="new-class-name"
+                placeholder="Masalan: 9-A yoki 11-B"
+                required
+              />
+              <button type="submit" class="btn btn-primary">Qo'shish</button>
+            </form>
+
+            <div class="class-list">${classesListHtml}</div>
+          </div>
+
+          <div class="panel-card">
+            ${
+              selectedClass
+                ? `
+                  <h2 class="panel-title">${escapeHtml(
+                    selectedClass.name
+                  )} sinfi o'quvchilari</h2>
+                  <p class="panel-desc">Bitta-bitta yoki ro'yxat ko'rinishida (har qatorda bitta ism-familiya) qo'shing</p>
+
+                  <div class="tabs-row">
+                    <button
+                      type="button"
+                      class="tab-btn ${
+                        state.addMode === "single" ? "active" : ""
+                      }"
+                      data-add-mode="single"
+                    >Bitta qo'shish</button>
+                    <button
+                      type="button"
+                      class="tab-btn ${
+                        state.addMode === "bulk" ? "active" : ""
+                      }"
+                      data-add-mode="bulk"
+                    >Ro'yxat bilan (ko'plab)</button>
+                  </div>
+
+                  ${
+                    state.addMode === "single"
+                      ? `
+                        <form id="add-single-student-form" class="inline-form">
+                          <input
+                            type="text"
+                            id="single-student-name"
+                            placeholder="O'quvchining F.I.Sh. (masalan: Aliyeva Madina)"
+                            required
+                          />
+                          <button type="submit" class="btn btn-primary">Qo'shish</button>
+                        </form>
+                      `
+                      : `
+                        <form id="add-bulk-students-form">
+                          <textarea
+                            id="bulk-students-textarea"
+                            class="bulk-input"
+                            placeholder="Har bir qatorga bitta o'quvchi F.I.Sh. ni yozing:&#10;Karimov Sardor&#10;Rustamova Nilufar&#10;Toshmatov Jasur"
+                            required
+                          ></textarea>
+                          <button type="submit" class="btn btn-primary">Ro'yxatni qo'shish</button>
+                        </form>
+                      `
+                  }
+
+                  ${studentRowsHtml}
+                `
+                : `
+                  <div class="empty-state">
+                    O'quvchi qo'shish uchun avval chap tomondan sinf yarating yoki tanlang.
+                  </div>
+                `
+            }
+          </div>
+        </div>
+      `;
+
+      document.getElementById("add-class-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("new-class-name");
+        const name = input.value.trim();
+        if (!name) return;
+
+        const duplicate = state.classes.some(
+          (c) => c.name.toLowerCase() === name.toLowerCase()
+        );
+        if (duplicate) {
+          showToast("Bu nomli sinf allaqachon mavjud!");
+          return;
+        }
+
+        const newClass = {
+          id: generateId("cls"),
+          name
+        };
+        state.classes.push(newClass);
+        state.selectedClassId = newClass.id;
+        saveState();
+        renderApp();
+        showToast(`"${name}" sinfi qo'shildi`);
+      });
+
+      container.querySelectorAll("[data-select-class]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("[data-delete-class]")) return;
+          state.selectedClassId = el.dataset.selectClass;
+          saveState();
+          renderApp();
+        });
+      });
+
+      container.querySelectorAll("[data-delete-class]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const clsId = btn.dataset.deleteClass;
+          const cls = getClassById(clsId);
+          if (!cls) return;
+          if (
+            !confirm(
+              `"${cls.name}" sinfini va unga tegishli o'quvchi hamda davomat yozuvlarini o'chirishni xohlaysizmi?`
+            )
+          ) {
+            return;
+          }
+
+          state.classes = state.classes.filter((c) => c.id !== clsId);
+          state.students = state.students.filter((s) => s.classId !== clsId);
+          state.attendance = state.attendance.filter((a) => a.classId !== clsId);
+          state.users.forEach((u) => {
+            if (u.classId === clsId) u.classId = null;
+          });
+
+          if (state.selectedClassId === clsId) {
+            state.selectedClassId = state.classes[0]?.id || null;
+          }
+          saveState();
+          renderApp();
+          showToast(`"${cls.name}" sinfi o'chirildi`);
+        });
+      });
+
+      container.querySelectorAll("[data-add-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.addMode = btn.dataset.addMode;
+          saveState();
+          renderApp();
+        });
+      });
+
+      document
+        .getElementById("add-single-student-form")
+        ?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!selectedClass) return;
+          const input = document.getElementById("single-student-name");
+          const fullName = input.value.trim();
+          if (!fullName) return;
+
+          state.students.push({
+            id: generateId("stu"),
+            classId: selectedClass.id,
+            fullName
+          });
+          saveState();
+          renderApp();
+          showToast("O'quvchi qo'shildi");
+        });
+
+      document
+        .getElementById("add-bulk-students-form")
+        ?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!selectedClass) return;
+          const textarea = document.getElementById("bulk-students-textarea");
+          const lines = textarea.value
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter(Boolean);
+
+          if (lines.length === 0) return;
+
+          for (const fullName of lines) {
+            state.students.push({
+              id: generateId("stu"),
+              classId: selectedClass.id,
+              fullName
+            });
+          }
+          saveState();
+          renderApp();
+          showToast(`${lines.length} nafar o'quvchi qo'shildi`);
+        });
+
+      container.querySelectorAll("[data-delete-student]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const stuId = btn.dataset.deleteStudent;
+          state.students = state.students.filter((s) => s.id !== stuId);
+          state.attendance = state.attendance.filter(
+            (a) => a.studentId !== stuId
+          );
+          saveState();
+          renderApp();
+          showToast("O'quvchi o'chirildi");
+        });
+      });
+    }
+
+    function renderBossUsersTab(container, currentUser) {
+      const classOptionsHtml = state.classes
+        .map(
+          (c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`
+        )
+        .join("");
+
+      const usersRowsHtml = state.users
+        .map((u) => {
+          const assignedClass = u.classId ? getClassById(u.classId) : null;
+          const badgeClass =
+            u.role === "boss_admin"
+              ? "boss"
+              : u.role === "sinfkom" || u.role === "rahbar"
+              ? "class-role"
+              : "staff";
+
+          const isSelf = u.id === currentUser.id;
+
+          return `
+            <tr>
+              <td><strong>${escapeHtml(u.fullName)}</strong></td>
+              <td><span class="cred-code">${escapeHtml(u.login)}</span></td>
+              <td><span class="cred-code">${escapeHtml(u.password)}</span></td>
+              <td><span class="role-badge ${badgeClass}">${escapeHtml(
+                ROLE_LABELS[u.role] || u.role
+              )}</span></td>
+              <td>${
+                assignedClass
+                  ? escapeHtml(assignedClass.name)
+                  : u.role === "sinfkom" || u.role === "rahbar"
+                  ? `<span style="color:var(--danger)">Sinf biriktirilmagan</span>`
+                  : "Barcha sinflar"
+              }</td>
+              <td>
+                ${
+                  isSelf
+                    ? `<span class="class-item-meta">Joriy akkaunt</span>`
+                    : `<button
+                        type="button"
+                        class="btn btn-danger-soft btn-sm"
+                        data-delete-user="${escapeHtml(u.id)}"
+                      >O'chirish</button>`
+                }
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      container.innerHTML = `
+        <div class="users-layout">
+          <div class="panel-card">
+            <h2 class="panel-title">Yangi foydalanuvchi yaratish</h2>
+            <p class="panel-desc">Sinfkom, Sinf rahbari, MMIBDO' yoki Direktor uchun login va parol bering</p>
+
+            <form id="create-user-form">
+              <div class="form-group">
+                <label for="user-fullname">Ism-familiya (yoki lavozim nomi)</label>
+                <input
+                  type="text"
+                  id="user-fullname"
+                  placeholder="Masalan: Dilnoza opa (9-A rahbari)"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="user-role">Rol</label>
+                <select id="user-role" required>
+                  <option value="sinfkom">Sinfkom</option>
+                  <option value="rahbar">Sinf rahbari</option>
+                  <option value="zavuch">MMIBDO'</option>
+                  <option value="direktor">Direktor</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="user-class-group">
+                <label for="user-class-select">Biriktiriladigan sinf</label>
+                <select id="user-class-select">
+                  <option value="">-- Sinfni tanlang --</option>
+                  ${classOptionsHtml}
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="user-login">Login</label>
+                <input
+                  type="text"
+                  id="user-login"
+                  placeholder="Masalan: rahbar9a"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="user-password">Parol</label>
+                <input
+                  type="text"
+                  id="user-password"
+                  placeholder="Kamida 4 belgi"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Foydalanuvchi qo'shish</button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h2 class="panel-title">Mavjud foydalanuvchilar</h2>
+            <p class="panel-desc">Tizimga kirish login va parollari ro'yxati</p>
+
+            <div class="student-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>F.I.Sh.</th>
+                    <th>Login</th>
+                    <th>Parol</th>
+                    <th>Rol</th>
+                    <th>Sinf</th>
+                    <th>Amal</th>
+                  </tr>
+                </thead>
+                <tbody>${usersRowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const roleSelect = document.getElementById("user-role");
+      const classGroup = document.getElementById("user-class-group");
+      const classSelect = document.getElementById("user-class-select");
+
+      function toggleClassField() {
+        const needsClass =
+          roleSelect.value === "sinfkom" || roleSelect.value === "rahbar";
+        classGroup.classList.toggle("hidden", !needsClass);
+        classSelect.required = needsClass;
+      }
+      toggleClassField();
+      roleSelect.addEventListener("change", toggleClassField);
+
+      document
+        .getElementById("create-user-form")
+        ?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fullName = document.getElementById("user-fullname").value.trim();
+          const role = roleSelect.value;
+          const login = document.getElementById("user-login").value.trim();
+          const password = document.getElementById("user-password").value.trim();
+          const needsClass = role === "sinfkom" || role === "rahbar";
+          const classId = needsClass ? classSelect.value : null;
+
+          if (!fullName || !login || !password) return;
+          if (needsClass && !classId) {
+            showToast("Sinfkom yoki Sinf rahbari uchun sinf tanlang!");
+            return;
+          }
+
+          const loginTaken = state.users.some(
+            (u) => u.login.toLowerCase() === login.toLowerCase()
+          );
+          if (loginTaken) {
+            showToast("Bu login allaqachon band! Boshqa login kiriting.");
+            return;
+          }
+
+          state.users.push({
+            id: generateId("usr"),
+            fullName,
+            login,
+            password,
+            role,
+            classId
+          });
+          saveState();
+          renderApp();
+          showToast("Yangi foydalanuvchi yaratildi");
+        });
+
+      container.querySelectorAll("[data-delete-user]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const userId = btn.dataset.deleteUser;
+          if (userId === currentUser.id) return;
+          state.users = state.users.filter((u) => u.id !== userId);
+          saveState();
+          renderApp();
+          showToast("Foydalanuvchi o'chirildi");
+        });
+      });
+    }
+
+    function renderBossBackupTab(container) {
+      container.innerHTML = `
+        <div class="panel-card">
+          <h2 class="panel-title">Ma'lumotlar zaxirasi va boshqaruvi</h2>
+          <p class="panel-desc">Barcha sinflar, o'quvchilar, foydalanuvchilar va davomat yozuvlari Firebase bulutida saqlanadi</p>
+
+          <div class="backup-box">
+            <button type="button" id="export-json-btn" class="btn btn-outline">JSON nusxani yuklab olish</button>
+            <button type="button" id="reset-demo-btn" class="btn btn-danger-soft">Barcha ma'lumotlarni tozalash</button>
+          </div>
+        </div>
+      `;
+
+      document
+        .getElementById("export-json-btn")
+        ?.addEventListener("click", () => {
+          const payload = {
+            classes: state.classes,
+            students: state.students,
+            attendance: state.attendance,
+            users: state.users,
+            exportedAt: new Date().toISOString()
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], {
+            type: "application/json"
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `emaktab-davomat-${getTodayDateStr()}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast("JSON zaxira fayli yuklab olindi");
+        });
+
+      document.getElementById("reset-demo-btn")?.addEventListener("click", () => {
+        if (
+          !confirm(
+            "Haqiqatan ham barcha sinflar, o'quvchilar, davomat va yaratilgan foydalanuvchilarni o'chirib, faqat Boss Admin akkauntini qoldirmoqchimisiz?"
+          )
+        ) {
+          return;
+        }
+        const fresh = getDefaultState();
+        state.classes = fresh.classes;
+        state.students = fresh.students;
+        state.attendance = fresh.attendance;
+        state.users = fresh.users;
+        state.selectedClassId = null;
+        state.draftAttendance = {};
+        saveState();
+        renderApp();
+        showToast("Ma'lumotlar tozalandi");
+      });
+    }
+
+    function renderClassAttendancePanel(container, user) {
+      const cls = getClassById(user.classId);
+      const isRahbar = user.role === "rahbar";
+      const roleTitle = isRahbar ? "Sinf rahbari" : "Sinfkom";
+
+      if (!cls) {
+        container.innerHTML = `
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">${escapeHtml(roleTitle)} paneli</h1>
+              <p class="page-subtitle">${escapeHtml(user.fullName)}</p>
+            </div>
+          </div>
+          <div class="empty-state">
+            Sizga hali sinf biriktirilmagan. Boss Administrator bilan bog'laning.
+          </div>
+        `;
+        return;
+      }
+
+      const students = getStudentsByClass(cls.id);
+      const dateStr = state.attendanceDate || getTodayDateStr();
+      const draftKey = `${cls.id}__${dateStr}`;
+      const existingDraft = state.draftAttendance[draftKey] || {};
+
+      const rowsHtml =
+        students.length === 0
+          ? `<div class="empty-state">${escapeHtml(
+              cls.name
+            )} sinfida hali o'quvchilar kiritilmagan. Boss Administrator orqali o'quvchi qo'shing.</div>`
+          : `
+            <div class="student-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>O'quvchi F.I.Sh.</th>
+                    <th>Joriy holat</th>
+                    <th>Kim kiritdi</th>
+                    <th>Davomat belgisi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${students
+                    .map((st, idx) => {
+                      const savedRec = getAttendanceRecord(
+                        cls.id,
+                        dateStr,
+                        st.id
+                      );
+                      const draftStatus = existingDraft[st.id];
+                      const activeStatus =
+                        draftStatus !== undefined
+                          ? draftStatus
+                          : savedRec?.status || null;
+                      const recorderRole = savedRec?.updatedByRole || null;
+
+                      return `
+                        <tr>
+                          <td>${idx + 1}</td>
+                          <td><strong>${escapeHtml(st.fullName)}</strong></td>
+                          <td>${renderStatusPill(activeStatus)}</td>
+                          <td>${renderRecorderBadge(recorderRole)}</td>
+                          <td>
+                            <div class="att-btn-group">
+                              <button
+                                type="button"
+                                class="att-choice-btn ${
+                                  activeStatus === "present"
+                                    ? "active-present"
+                                    : ""
+                                }"
+                                data-stu-id="${escapeHtml(st.id)}"
+                                data-status="present"
+                              >Bor</button>
+                              <button
+                                type="button"
+                                class="att-choice-btn ${
+                                  activeStatus === "unexcused"
+                                    ? "active-unexcused"
+                                    : ""
+                                }"
+                                data-stu-id="${escapeHtml(st.id)}"
+                                data-status="unexcused"
+                              >Yo'q (Sababsiz)</button>
+                              <button
+                                type="button"
+                                class="att-choice-btn ${
+                                  activeStatus === "excused"
+                                    ? "active-excused"
+                                    : ""
+                                }"
+                                data-stu-id="${escapeHtml(st.id)}"
+                                data-status="excused"
+                              >Yo'q (Sababli)</button>
+                            </div>
+                          </td>
+                        </tr>
+                      `;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+      container.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">${escapeHtml(cls.name)} sinfi — ${escapeHtml(
+        roleTitle
+      )}</h1>
+            <p class="page-subtitle">${escapeHtml(user.fullName)}</p>
+          </div>
+        </div>
+
+        <div class="info-banner">
+          ${
+            isRahbar
+              ? `<strong>Sinf rahbari huquqi:</strong> Sinfkom kiritgan davomatni ko'rishingiz, sababli/sababsiz yoki "Bor" holatiga o'zgartirishingiz va yakuniy tasdiqlashingiz mumkin. Saqlanganda yozuv <strong>"Sinf rahbari tasdiqlagan"</strong> belgisi bilan bulutga yoziladi.`
+              : `<strong>Sinfkom vazifasi:</strong> O'quvchilarning bugungi davomatini belgilang va "Saqlash" tugmasini bosing. Ma'lumotlar <strong>"Sinfkom kiritgan"</strong> belgisi bilan bulutda saqlanadi.`
+          }
+        </div>
+
+        <div class="panel-card">
+          <div class="attendance-toolbar">
+            <div class="toolbar-left">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="att-date-input">Sana</label>
+                <input type="date" id="att-date-input" value="${escapeHtml(
+                  dateStr
+                )}" />
+              </div>
+              <div>
+                <div class="class-item-meta">Jami o'quvchilar: <strong>${
+                  students.length
+                }</strong></div>
+              </div>
+            </div>
+
+            <div class="toolbar-actions">
+              <button type="button" id="mark-all-present-btn" class="btn btn-outline btn-sm">Barchasini "Bor" qilish</button>
+              <button type="button" id="save-attendance-btn" class="btn btn-primary">${
+                isRahbar ? "Tasdiqlash va Saqlash" : "Davomatni Saqlash"
+              }</button>
+            </div>
+          </div>
+
+          ${rowsHtml}
+        </div>
+      `;
+
+      document
+        .getElementById("att-date-input")
+        ?.addEventListener("change", (e) => {
+          state.attendanceDate = e.target.value || getTodayDateStr();
+          saveState();
+          renderApp();
+        });
+
+      container.querySelectorAll(".att-choice-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const stuId = btn.dataset.stuId;
+          const status = btn.dataset.status;
+          if (!state.draftAttendance[draftKey]) {
+            state.draftAttendance[draftKey] = {};
+          }
+          state.draftAttendance[draftKey][stuId] = status;
+          saveState();
+          renderApp();
+        });
+      });
+
+      document
+        .getElementById("mark-all-present-btn")
+        ?.addEventListener("click", () => {
+          if (students.length === 0) return;
+          if (!state.draftAttendance[draftKey]) {
+            state.draftAttendance[draftKey] = {};
+          }
+          for (const st of students) {
+            state.draftAttendance[draftKey][st.id] = "present";
+          }
+          saveState();
+          renderApp();
+          showToast('Barcha o\'quvchilar "Bor" qilib belgilandi (Saqlashni bosing)');
+        });
+
+      document
+        .getElementById("save-attendance-btn")
+        ?.addEventListener("click", () => {
+          if (students.length === 0) return;
+
+          const currentDraft = state.draftAttendance[draftKey] || {};
+          let savedCount = 0;
+
+          for (const st of students) {
+            const existing = getAttendanceRecord(cls.id, dateStr, st.id);
+            const chosenStatus =
+              currentDraft[st.id] !== undefined
+                ? currentDraft[st.id]
+                : existing?.status || null;
+
+            if (!chosenStatus) continue;
+
+            savedCount++;
+            const payload = {
+              id: existing?.id || generateId("att"),
+              classId: cls.id,
+              date: dateStr,
+              studentId: st.id,
+              status: chosenStatus,
+              updatedByRole: user.role,
+              updatedByUserId: user.id,
+              updatedByName: user.fullName,
+              updatedAt: Date.now()
+            };
+
+            if (existing) {
+              Object.assign(existing, payload);
+            } else {
+              state.attendance.push(payload);
+            }
+          }
+
+          if (savedCount === 0) {
+            showToast("Saqlash uchun kamida bitta o'quvchi holatini tanlang!");
+            return;
+          }
+
+          delete state.draftAttendance[draftKey];
+          saveState();
+          renderApp();
+          showToast(
+            isRahbar
+              ? `${cls.name} sinfi davomati tasdiqlandi va bulutga saqlandi`
+              : `${cls.name} sinfi davomati bulutga saqlandi`
+          );
+        });
+    }
+
+    function renderZavuchPanel(container, user) {
+      const dateStr = state.attendanceDate || getTodayDateStr();
+      const filter = state.zavuchFilter || "all";
+
+      const summaries = state.classes.map((cls) => ({
+        cls,
+        summary: getClassAttendanceSummary(cls.id, dateStr)
+      }));
+
+      const filteredSummaries = summaries.filter(({ summary }) => {
+        if (filter === "missing") {
+          return summary.total === 0 || summary.unmarked > 0;
+        }
+        if (filter === "absences") {
+          return summary.unexcused + summary.excused > 0;
+        }
+        return true;
+      });
+
+      const totalPresentAll = summaries.reduce(
+        (sum, item) => sum + item.summary.present,
+        0
+      );
+      const totalUnexcusedAll = summaries.reduce(
+        (sum, item) => sum + item.summary.unexcused,
+        0
+      );
+      const totalExcusedAll = summaries.reduce(
+        (sum, item) => sum + item.summary.excused,
+        0
+      );
+      const classesSubmittedCount = summaries.filter(
+        (item) => item.summary.total > 0 && item.summary.unmarked === 0
+      ).length;
+
+      const rowsHtml =
+        filteredSummaries.length === 0
+          ? `<div class="empty-state">Tanlangan filtr bo'yicha sinflar topilmadi.</div>`
+          : `
+            <div class="student-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Sinf</th>
+                    <th>Jami</th>
+                    <th>Bor</th>
+                    <th>Yo'q (Sababsiz)</th>
+                    <th>Yo'q (Sababli)</th>
+                    <th>Belgilanmagan</th>
+                    <th>Holat / Kim kiritdi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filteredSummaries
+                    .map(
+                      ({ cls, summary }) => `
+                    <tr>
+                      <td><strong>${escapeHtml(cls.name)}</strong></td>
+                      <td>${summary.total}</td>
+                      <td><span class="status-pill present">${summary.present}</span></td>
+                      <td><span class="status-pill absent-unexcused">${summary.unexcused}</span></td>
+                      <td><span class="status-pill absent-excused">${summary.excused}</span></td>
+                      <td>${summary.unmarked}</td>
+                      <td>${renderRecorderBadge(summary.lastRecorder)}</td>
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+      container.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">MMIBDO' nazorat paneli</h1>
+            <p class="page-subtitle">${escapeHtml(
+              user.fullName
+            )} — barcha sinflar bo'yicha kunlik davomat holati</p>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="zavuch-date-input">Sana</label>
+            <input type="date" id="zavuch-date-input" value="${escapeHtml(
+              dateStr
+            )}" />
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Davomat topshirgan sinflar</div>
+            <div class="stat-value">${classesSubmittedCount} / ${
+        state.classes.length
+      }</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Jami "Bor"</div>
+            <div class="stat-value">${totalPresentAll}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Sababsiz "Yo'q"</div>
+            <div class="stat-value">${totalUnexcusedAll}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Sababli "Yo'q"</div>
+            <div class="stat-value">${totalExcusedAll}</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="attendance-toolbar">
+            <div>
+              <h2 class="panel-title">Sinflar kesimida davomat</h2>
+              <p class="panel-desc">Sinfkom kiritgan yoki Sinf rahbari tasdiqlagan ma'lumotlar</p>
+            </div>
+
+            <div class="filter-pills">
+              <button type="button" class="filter-pill ${
+                filter === "all" ? "active" : ""
+              }" data-zavuch-filter="all">Barcha sinflar</button>
+              <button type="button" class="filter-pill ${
+                filter === "missing" ? "active" : ""
+              }" data-zavuch-filter="missing">Kiritilmagan / Chala</button>
+              <button type="button" class="filter-pill ${
+                filter === "absences" ? "active" : ""
+              }" data-zavuch-filter="absences">Sababsiz/Sababli yo'qlar</button>
+            </div>
+          </div>
+
+          ${rowsHtml}
+        </div>
+      `;
+
+      document
+        .getElementById("zavuch-date-input")
+        ?.addEventListener("change", (e) => {
+          state.attendanceDate = e.target.value || getTodayDateStr();
+          saveState();
+          renderApp();
+        });
+
+      container.querySelectorAll("[data-zavuch-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.zavuchFilter = btn.dataset.zavuchFilter;
+          saveState();
+          renderApp();
+        });
+      });
+    }
+
+    function renderDirektorPanel(container, user) {
+      const dateStr = state.attendanceDate || getTodayDateStr();
+
+      const classStats = state.classes.map((cls) => ({
+        cls,
+        summary: getClassAttendanceSummary(cls.id, dateStr)
+      }));
+
+      const totalStudentsAll = classStats.reduce(
+        (s, item) => s + item.summary.total,
+        0
+      );
+      const totalPresentAll = classStats.reduce(
+        (s, item) => s + item.summary.present,
+        0
+      );
+      const totalAbsentAll = classStats.reduce(
+        (s, item) => s + item.summary.unexcused + item.summary.excused,
+        0
+      );
+      const totalMarkedAll = classStats.reduce(
+        (s, item) => s + item.summary.markedCount,
+        0
+      );
+      const schoolRate =
+        totalMarkedAll > 0
+          ? Math.round((totalPresentAll / totalMarkedAll) * 100)
+          : 0;
+
+      const barsHtml =
+        classStats.length === 0
+          ? `<div class="empty-state">Hali sinflar kiritilmagan.</div>`
+          : classStats
+              .map(({ cls, summary }) => {
+                const pct = summary.ratePercent;
+                const barClass = pct >= 90 ? "high" : pct < 75 ? "low" : "";
+                return `
+                  <div class="class-bar-row">
+                    <div class="class-bar-top">
+                      <span>${escapeHtml(cls.name)}</span>
+                      <span>${summary.present}/${
+                  summary.total
+                } bor (${pct}%)</span>
+                    </div>
+                    <div class="progress-bar-track">
+                      <div class="progress-bar-fill ${barClass}" style="width: ${pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+
+      const absentStudentsList = [];
+      for (const cls of state.classes) {
+        const students = getStudentsByClass(cls.id);
+        for (const st of students) {
+          const rec = getAttendanceRecord(cls.id, dateStr, st.id);
+          if (
+            rec &&
+            (rec.status === "unexcused" || rec.status === "excused")
+          ) {
+            absentStudentsList.push({
+              className: cls.name,
+              studentName: st.fullName,
+              status: rec.status,
+              recorderRole: rec.updatedByRole
+            });
+          }
+        }
+      }
+
+      const absentRowsHtml =
+        absentStudentsList.length === 0
+          ? `<div class="empty-state">Tanlangan sanada darsda yo'q o'quvchilar qayd etilmagan.</div>`
+          : `
+            <div class="student-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Sinf</th>
+                    <th>O'quvchi F.I.Sh.</th>
+                    <th>Sabab</th>
+                    <th>Tasdiq</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${absentStudentsList
+                    .map(
+                      (item) => `
+                    <tr>
+                      <td><strong>${escapeHtml(item.className)}</strong></td>
+                      <td>${escapeHtml(item.studentName)}</td>
+                      <td>${renderStatusPill(item.status)}</td>
+                      <td>${renderRecorderBadge(item.recorderRole)}</td>
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+      container.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Direktor umumiy hisoboti</h1>
+            <p class="page-subtitle">${escapeHtml(
+              user.fullName
+            )} — maktab bo'yicha umumiy davomat ko'rsatkichlari</p>
+          </div>
+
+          <div class="toolbar-actions">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="direktor-date-input">Sana</label>
+              <input type="date" id="direktor-date-input" value="${escapeHtml(
+                dateStr
+              )}" />
+            </div>
+            <button type="button" id="print-report-btn" class="btn btn-outline">Chop etish</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Maktab bo'yicha davomat %</div>
+            <div class="stat-value">${schoolRate}%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Jami o'quvchilar</div>
+            <div class="stat-value">${totalStudentsAll}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Darsda bor</div>
+            <div class="stat-value">${totalPresentAll}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Darsda yo'q</div>
+            <div class="stat-value">${totalAbsentAll}</div>
+          </div>
+        </div>
+
+        <div class="director-grid">
+          <div class="panel-card">
+            <h2 class="panel-title">Sinflar kesimida davomat ko'rsatkichlari</h2>
+            <p class="panel-desc">Har bir sinfning darsga qatnashish foizi (${escapeHtml(
+              dateStr
+            )})</p>
+            ${barsHtml}
+          </div>
+
+          <div class="panel-card">
+            <h2 class="panel-title">Darsda yo'q o'quvchilar ro'yxati</h2>
+            <p class="panel-desc">Sababsiz va sababli dars qoldirgan o'quvchilar</p>
+            ${absentRowsHtml}
+          </div>
+        </div>
+      `;
+
+      document
+        .getElementById("direktor-date-input")
+        ?.addEventListener("change", (e) => {
+          state.attendanceDate = e.target.value || getTodayDateStr();
+          saveState();
+          renderApp();
+        });
+
+      document
+        .getElementById("print-report-btn")
+        ?.addEventListener("click", () => {
+          window.print();
+        });
+    }
+
+    function syncViewVisibility() {
+      const user = getCurrentUser();
+      const loginView = document.getElementById("login-view");
+      const appShell = document.getElementById("app-shell");
+
+      if (!user) {
+        loginView?.classList.remove("hidden");
+        appShell?.classList.add("hidden");
+      } else {
+        loginView?.classList.add("hidden");
+        appShell?.classList.remove("hidden");
+        const badge = document.getElementById("current-user-badge");
+        if (badge) {
+          badge.textContent = `${user.fullName} • ${
+            ROLE_LABELS[user.role] || user.role
+          }`;
+        }
+      }
+    }
+
+    function renderApp() {
+      const user = getCurrentUser();
+      const container = document.getElementById("workspace-container");
+      if (!user || !container) return;
+
+      if (user.role === "boss_admin") {
+        renderBossAdminPanel(container, user);
+      } else if (user.role === "sinfkom" || user.role === "rahbar") {
+        renderClassAttendancePanel(container, user);
+      } else if (user.role === "zavuch") {
+        renderZavuchPanel(container, user);
+      } else if (user.role === "direktor") {
+        renderDirektorPanel(container, user);
+      } else {
+        container.innerHTML = `<div class="empty-state">Noma'lum foydalanuvchi roli.</div>`;
+      }
+    }
+
+    document.getElementById("login-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const loginVal = document.getElementById("login-input").value.trim();
+      const passwordVal = document.getElementById("password-input").value;
+      const errorEl = document.getElementById("login-error");
+
+      const matchedUser = state.users.find(
+        (u) =>
+          u.login.toLowerCase() === loginVal.toLowerCase() &&
+          u.password === passwordVal
+      );
+
+      if (!matchedUser) {
+        errorEl.textContent = "Login yoki parol noto'g'ri. Qayta urinib ko'ring.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      errorEl.classList.add("hidden");
+      state.sessionUserId = matchedUser.id;
+      if (!state.attendanceDate) {
+        state.attendanceDate = getTodayDateStr();
+      }
+      saveState();
+      syncViewVisibility();
+      renderApp();
+      showToast(`Xush kelibsiz, ${matchedUser.fullName}!`);
+    });
+
+    document.getElementById("logout-btn")?.addEventListener("click", () => {
+      state.sessionUserId = null;
+      saveState();
+      document.getElementById("login-form")?.reset();
+      syncViewVisibility();
+    });
+
+    syncViewVisibility();
+    renderApp();
+    initRealtimeSync();
+  </script>
+</body>
+</html>
